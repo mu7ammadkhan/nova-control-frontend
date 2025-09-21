@@ -1,0 +1,164 @@
+/* ================================
+   THEME TOKENS
+   ================================ */
+:root {
+  --ha-accent: #5c6df5;              /* light theme blue */
+  --ha-shadow-3d: 0 22px 60px rgba(0, 0, 0, 0.22), 0 2px 0 rgba(255, 255, 255, 0.55);
+  --ha-toggle-bg: rgba(255,255,255,.8);
+  --ha-toggle-border: rgba(0,0,0,.12);
+  --ha-blur: 28px;                   /* BG blur intensity */
+}
+
+html[data-bs-theme="dark"] {
+  --ha-accent: #2c3f9a;              /* darker blue for dark mode */
+  --ha-shadow-3d: 0 22px 60px rgba(255, 255, 255, 0.10), 0 1px 0 rgba(255, 255, 255, 0.35);
+  --ha-toggle-bg: rgba(33,37,41,.9);
+  --ha-toggle-border: rgba(255,255,255,.18);
+}
+
+/* ================================
+   NAVBAR: brand logo + pro toggle
+   ================================ */
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ha-accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  font-size: 18px;
+}
+.brand-logo-lg {
+  width: 70px;
+  height: 70px;
+  border-radius: 16px;
+  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ha-accent);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+
+/* Glassy pill toggle */
+.theme-toggle {
+  background: var(--ha-toggle-bg) !important;
+  border: 1px solid var(--ha-toggle-border) !important;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem !important;
+  box-shadow: 0 6px 14px rgba(0,0,0,.08);
+}
+.theme-toggle:hover { filter: brightness(1.03); }
+.theme-toggle:active { transform: translateY(1px); }
+
+/* ================================
+   LAYOUT (angled background + blur)
+   ================================ */
+.auth-hero {
+  min-height: calc(100dvh - 56px); /* minus navbar */
+  background: var(--bs-body-bg);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;               /* own stacking context */
+}
+
+/* Diagonal band — blurred */
+.auth-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -12rem;                    /* bigger so blur edges don't clip */
+  background: var(--ha-accent);
+  clip-path: polygon(0 70%, 100% 40%, 100% 100%, 0 100%);
+  opacity: 0.95;
+  filter: blur(var(--ha-blur)) saturate(120%);
+  transform: scale(1.05);
+  will-change: filter, transform;
+  pointer-events: none;
+}
+
+/* ================================
+   LOGIN CARD (3D)
+   ================================ */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: var(--bs-body-bg);
+  border-radius: 22px;
+  box-shadow: var(--ha-shadow-3d);  /* 3D: light->dark shadow, dark->white glow */
+}
+
+/* ================================
+   BRAND NAME (under logo)
+   ================================ */
+.brand-name{
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .2px;
+  color: var(--bs-body-color);
+  opacity: .9;
+  line-height: 1.1;
+}
+
+/* ================================
+   TAGLINE (under brand)
+   ================================ */
+.tagline{
+  display:block;
+  margin-top:.35rem;
+  text-align:center;
+  font-size:.92rem;
+  font-weight:600;
+  letter-spacing:.2px;
+  color: var(--bs-secondary-color);
+  text-shadow: 0 1px 0 rgba(0,0,0,.08);
+}
+html[data-bs-theme="dark"] .tagline{
+  text-shadow: 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* ================================
+   UNDERLINE INPUTS
+   ================================ */
+.form-underline {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-bottom: 2px solid var(--ha-accent) !important;
+  padding-left: 0.125rem;
+  padding-right: 0.125rem;
+  box-shadow: none !important;
+  color: var(--bs-body-color);
+}
+.form-underline::placeholder { color: var(--bs-secondary-color); }
+.form-underline:focus { border-bottom-color: var(--ha-accent) !important; }
+
+/* ================================
+   PILL BUTTON
+   ================================ */
+.ha-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  background: var(--ha-accent);
+  color: #fff;
+}
+.ha-btn:disabled { opacity: 0.75; }
+.ha-btn:hover { filter: brightness(1.05); }
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (min-width: 1400px) {
+  .auth-card { max-width: 460px; }
+}
+@media (max-width: 480px) {
+  .auth-card { max-width: 94%; }
+}

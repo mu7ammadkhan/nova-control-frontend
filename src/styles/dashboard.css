@@ -1,0 +1,109 @@
+/* ==== Nova Control Dashboard — Pro/3D/Responsive ==== */
+:root {
+  --nc-sidebar-w: 264px;
+  --nc-radius-lg: 16px;
+  --nc-radius-xl: 22px;
+  --nc-shadow-sm: 0 4px 14px rgba(0,0,0,.08);
+  --nc-shadow-md: 0 10px 25px rgba(0,0,0,.12);
+  --nc-shadow-glow: 0 12px 32px rgba(63, 131, 248, .25);
+  --nc-blur: blur(10px);
+  --nc-ease: cubic-bezier(.2,.8,.2,1);
+}
+
+/* soft gradient background + subtle pattern */
+body {
+  background:
+    radial-gradient(1000px 600px at -10% -20%, rgba(63,131,248,.10), transparent 60%),
+    radial-gradient(800px 500px at 120% 10%, rgba(16,185,129,.08), transparent 60%),
+    linear-gradient(to bottom, var(--bs-body-bg), var(--bs-body-bg));
+}
+
+/* ====== Topbar (glassy) ====== */
+header.bg-body {
+  backdrop-filter: saturate(1.2) blur(6px);
+  background-color: color-mix(in srgb, var(--bs-body-bg) 85%, transparent) !important;
+  box-shadow: var(--nc-shadow-sm);
+}
+
+/* ====== Sidebar (desktop) ====== */
+.sidebar {
+  width: var(--nc-sidebar-w);
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  display: none; /* hidden by default; show on lg+ */
+}
+@media (min-width: 992px) {
+  .sidebar { display: flex; flex-direction: column; }
+}
+.sidebar .nav-link {
+  color: var(--bs-body-color);
+  transition: background-color .15s var(--nc-ease), transform .15s var(--nc-ease);
+  border-radius: 10px;
+}
+.sidebar .nav-link:hover { background-color: var(--bs-secondary-bg); transform: translateX(2px); }
+.sidebar .label { transition: opacity .15s var(--nc-ease); }
+
+/* collapse behavior for desktop */
+.sidebar.collapsed { width: 84px; }
+.sidebar.collapsed .label { opacity: 0; }
+.sidebar.collapsed .nav-link { justify-content: center; }
+
+/* ====== Cards (3D lift) ====== */
+.card {
+  border-radius: var(--nc-radius-lg);
+  box-shadow: var(--nc-shadow-sm);
+}
+.card:hover {
+  transform: translateY(-2px);
+  transition: transform .18s var(--nc-ease), box-shadow .18s var(--nc-ease);
+  box-shadow: var(--nc-shadow-md);
+}
+
+/* stat card icon pill */
+.stat-card .icon-wrap {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--bs-secondary-bg), color-mix(in srgb, var(--bs-secondary-bg) 80%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 18px rgba(0,0,0,.06);
+}
+
+/* glassy headers */
+.card-header.bg-body {
+  backdrop-filter: var(--nc-blur);
+  background-color: color-mix(in srgb, var(--bs-body-bg) 80%, transparent) !important;
+}
+
+/* progress bar rounded */
+.progress { height: 8px; border-radius: 999px; background-color: var(--bs-secondary-bg); }
+.progress .progress-bar { border-radius: 999px; }
+
+/* ====== Mobile list cards for devices ====== */
+.device-list-card {
+  border: 1px solid var(--bs-border-color);
+}
+.device-list-card .badge { vertical-align: middle; }
+
+/* ====== Utilities ====== */
+.lift-sm { transition: transform .2s var(--nc-ease), box-shadow .2s var(--nc-ease); }
+.lift-sm:hover { transform: translateY(-3px); box-shadow: var(--nc-shadow-md); }
+.shadow-glow:hover { box-shadow: var(--nc-shadow-glow); }
+
+/* spacing fix inside container-fluid */
+main.container-fluid { max-width: 1600px; }
+
+/* ====== Dark mode fine-tune ====== */
+body.dark header.bg-body { box-shadow: 0 2px 12px rgba(0,0,0,.35); }
+body.dark .card, body.dark .table, body.dark .list-group-item {
+  background-color: var(--bs-dark-bg-subtle) !important;
+}
+body.dark .stat-card .icon-wrap {
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 18px rgba(0,0,0,.3);
+}
+
+/* ====== Reduced motion ====== */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
